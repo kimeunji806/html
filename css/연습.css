@@ -1,0 +1,101 @@
+*{
+  box-sizing: border-box;
+  font-family: "맑은 고딕";
+}
+#container{
+  width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+header{
+  text-align: center;
+}
+nav{
+  background-color: #000;
+  overflow: hidden;
+}
+nav ul{
+  margin: 0;
+  padding: 0;
+}
+nav li{
+  float: left;
+  list-style: none;
+}
+nav a:hover{
+  background-color: yellow;
+  color: #000;
+}
+nav a{
+  color: #fff;
+  text-decoration: none;
+  padding: 10px;
+  display: block;
+}
+nav li:last-child{
+  float: right;
+}
+aside{
+  float: left;
+  width: 200px;
+  height: 500px;
+  text-align: center;
+  background-color: #ccc;
+}
+section{
+  width: 600px;
+  height: 500px;
+  float: left;
+  padding: 10px;
+}
+section h3{
+  font-size: 25px;
+}
+form{
+  width: 500px;
+  background-color: #ddd;
+  padding: 20px;
+  text-align: center;
+  margin: 0 auto;
+}
+form fieldset{
+  border: 0;
+}
+form legend{
+  font-weight: bold;
+  font-size: 20px;
+}
+form li{
+  border-radius: 5px;
+  background-color: rgba(255,255,255,0.5);
+  border: 1px solid #fff;
+  list-style: none;
+  margin: 5px;
+}
+form ul{
+  padding: 0;
+}
+form label{
+  width: 130px;
+  display: inline-block;
+}
+input{
+  width: 250px;
+  padding: 3px;
+  margin: 4px;
+  border: 2px solid #ccc;
+}
+button{
+  width: 150px;
+  border: 0;
+  border-radius: 30px;
+  background-color: #fef;
+  padding: 15px;
+  font-weight: bold;
+}
+footer{
+  clear: both;
+  background-color: #eee;
+  padding: 10px;
+  text-align: center;
+}

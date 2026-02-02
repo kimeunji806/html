@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>반복문2</title>
+</head>
+<body>
+  <h1>반복문2</h1>
+  <script>
+    //while 반복문 : 횟수 보다 조건을 체크해서 반복할 때 사용
+    //while(조건){실행문}
+    //1에서 su까지 합을 구하기
+    //합이 20을 넘는 순간의 su와 합을 출력
+
+    let su = 0;
+    let sum = 0;
+    while(true){
+      su++; //초기값에 따라서 위치 달라질 수 있음
+      sum += su;
+      console.log(`${su} -> ${sum}`);
+      if(sum > 20)break;
+    }
+    console.log(`마지막 수= ${su} -> ${sum}`);
+
+    //do~while()
+    //무조건 1번 실행 -> 조건체크
+    //5에서 10까지의 짝수 합
+    su = 5;
+    sum = 0;
+    do{
+      if(su % 2 == 0) sum += su;
+      console.log(`${su} -> ${sum}`);
+      su++;
+    }while(su <= 10);
+
+    //숫자 맞추기
+    //무작위 수 발생(난수) - 1에서 50까지 수
+    //수학객체 : parseInt(Math.random() * 50) + 1
+    //반복문
+      //수 입력 받아요(prompt)
+      //비교 - 난수 == 입력값 => 축하합니다 - 탈출
+      //비교 - 난수 > 입력값 => up하세요,
+      //비교 - 난수 < 입력값 => down하세요,
+    let com = parseInt(Math.random() * 50) + 1;
+    console.log(com);
+    let count = 0;
+    while(true){ //true기 때문에 맞을때까지만 돌아감
+      su = prompt('수 입력하세요');
+      count++;
+      if(su == com){
+        alert(`${count}번 축하합니다!`); break; //맞았을때 탈출해야하므로 여기서 브레이크
+      }else if(su < com){
+        alert('up하세요');
+      }else{ //작은 경우밖에 안 남음 -> 조건 필요없음
+        alert('down하세요');
+      }
+      if(count >= 10){
+        alert('실패'); break;
+      }
+    }
+    alert('게임 종료');
+
+  </script>
+</body>
+</html>

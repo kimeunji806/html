@@ -1,0 +1,138 @@
+ @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap');
+      body{
+        background-color: rgb(255, 226, 245);
+      }
+      #container{
+        width: 800px;
+        margin: 0 auto; /* 화면 가운데 배치 */
+        padding: 20px;
+        border: 2px solid #00f;
+      }
+      header{
+        background-color: azure;
+      }
+      .accent{
+        color: #00f;
+      }
+      #menu{
+         font-family: "Gowun Batang", serif;
+      }
+      nav li{
+        background-color: rgb(110, 216, 128);
+        /* margin-bottom: 5px; */
+        display: inline-block;
+        padding: 10px;
+        margin: 30px 20px;
+        width: 98px;
+        height: 25px;
+        line-height: 25px;
+        text-align: center;
+        border-radius: 20px;
+      }
+      nav a{
+        text-decoration: none;
+        color: #fff;
+      }
+      main{
+        background-color: yellow;
+        padding: 10px; /* 안여백 지정 */
+      }
+      main .float{
+        background-color: bisque;
+        /* height: 10px; */
+        padding: 10px;
+        text-align: center;
+        /* 자신의 크기가 있을 때 넘친 자식은 보여주지 않음 */
+        /* 자식이 float 넘쳤을 때 영역 인정 단, 크기가 정해지지 않았을 때*/
+        overflow: hidden; 
+      }
+      main .float li{
+        float: left;
+        list-style: none;
+        padding: 5px 40px;
+        /* margin: 5px 40px; */
+        border: 1px solid #ccc;
+      }
+      main li:hover{ /* 롤오버 효과 : 마우스를 올리면 */
+        background-color: #000;
+        color: #fff;
+        border-radius: 20px;
+      }
+      main ol{
+        background-color: bisque;
+        overflow: hidden;
+        padding: 10px;
+      }
+      main ol li{
+        float: left;
+        list-style: none;
+        border: 1px solid #ccc;
+        padding: 10px;
+      }
+     main .float .right{
+        float: right;
+      }
+      .right{
+        float: right;
+      }
+      main ol{
+        /* list-style-position: inside; */
+        text-align: center;
+      }
+      /* main ol .right{
+        float: right;
+      } */
+      figure img{
+        display: block;
+      }
+      table{
+        border: 2px solid gray;
+        border-collapse: collapse;
+        width: 90%;
+      }
+      th, td{
+        border: 1px solid gray;
+        padding: 5px;
+      }
+      thead, tfoot{
+        background-color: beige;
+      }
+      tbody, tfoot{
+        text-align: center;/* 글자 가운데 정렬*/
+      }
+      #hylink{
+        border: 2px solid #aaa;
+        padding: 10px;
+        text-align: center;
+      }
+      #hylink h3{
+        text-align: left;
+      }
+      #hylink a{
+        margin: 30px 40px;
+        display: inline-block;
+      }
+      aside{
+        background-color: greenyellow;
+      }
+      footer{
+        font-family: "Gowun Batang", serif;
+        background-color: blue;
+        color: white;
+      }
+      #top{
+        width: 50px;
+        height: 50px;
+        background-color: #f00;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 50px;
+        position: fixed;
+        right: 50px;
+        bottom: 30px;
+      }
+      #top a{
+        text-decoration: none;
+        color: #fff;
+      }
+   

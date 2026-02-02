@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>js평가전연습</title>
+   <style>
+    #container1{
+      width: 400px;
+      border: 1px solid #ccc;
+      padding-top: 30px;
+      margin: 0 auto;
+      
+    }
+    #day1{
+      text-align: center;
+    }
+    #day1 h3{
+      color:rgb(208, 25, 166);
+      font-size: 24px;;
+    }
+    #day1 p{
+      background-color: black;
+      color: #fff;
+      text-align: left;
+      padding: 8px;
+    }
+    ul{
+      border-bottom: 1px solid #ccc;
+      margin: 20px 40px;
+      padding: 20px;
+      list-style: none;
+      overflow: hidden;
+    }
+    #day2 ul:last-child{
+      border:none;
+    }
+    ul li{
+      float:left;
+      font-weight: bold;
+    }
+    ul li:last-child{
+      float: right;
+      font-weight: bold;
+    }
+  </style>
+  
+</head>
+<body>
+  <h1>js 평가 전 연습</h1>
+  <form name="gugudan">
+        <label>단 입력 : 
+            <input type="text" id="dan"></label>
+        <button type="button" id="btn">출력</button>
+    </form>
+    <div id="result"></div>
+  <div id="container">
+        <h1>계산기</h1>
+        <form name="calc">
+            <ul>
+                <li>
+                    수1 : <input type="text" id="num1">
+                    수2 : <input type="text" id="num2">
+                    결과 : <input type="text" id="result"></li>
+                
+            </ul>
+            <ul>
+                <li>
+                    <button type="button" id="add">더하기</button>
+                    <button type="button" id="sub">빼기</button>
+                    <button type="button" id="multy">곱하기</button>
+                    <button type="button" id="divid">나누기</button>
+                    <button type="reset">지우기</button>
+                </li>
+            </ul>
+        </form>  
+    </div>
+    <div id="container1">
+    <div id="day1">
+      <h1>우리 만난 지</h1>
+      <h3 id="accent"> 몇일?</h3>
+      <p>기념일 계산</p>
+    </div>
+    <div id="day2">
+      <ul>
+        <li>100일</li>
+        <li id="date100"></li>
+      </ul>
+      
+      <ul>
+        <li>200일</li>
+        <li id="date200"></li>
+      </ul>
+
+      <ul>
+        <li>1년</li>
+        <li id="date365"></li>
+      </ul>
+      <ul>
+        <li>500일</li>
+        <li id="date500"></li>
+      </ul>
+  </div>
+  
+  <script>
+    //문제1. 배열의 1에서 100사이의 무작위 수 10개를 입력하고, 배열의 합/최대값/최소값 구하는 프로그램 작성
+    let nums = [];
+    for(let i=0; i<10; i++){
+      nums[i] = parseInt((Math.random()*100)+1);
+    }
+
+    let sum = nums.reduce((r,e) => r+e)
+    let max = Math.max(...nums);
+    let min = Math.min(...nums);
+
+    console.log(nums)
+    console.log(`합계 ${sum} 최대값 ${max} 최소값 ${min}`)
+
+    //문제2. 웹 문서의 입력 상자에 단을 입력 -> 출력버튼 클릭시 해당하는 단 출력하는 프로그램 작성
+    let dan = document.querySelector('#dan');
+    let Btn = document.querySelector('#btn');
+    let result = document.querySelector('#result');
+
+    Btn.addEventListener('click',gugudan);
+
+    function gugudan(){
+      let danvalue = Number(dan.value);
+      let gugu = '';
+      for(let gob=1; gob<=9; gob++){
+        gugu += `${danvalue}*${gob}=${danvalue*gob}<br>`; //+붙이지 않으면 마지막 결과값만 출력됨
+      }
+      result.innerHTML = gugu;
+    }
+
+    //문제8. 다음과 같이 출력되도록 프로그램을 작성해 보세요
+    let passday = document.querySelector('#accent');
+
+    let today = new Date();
+    let meetday = new Date('2025-12-30');
+    let pass_day = Math.floor((today-meetday)/(1000*60*60*24));
+    passday.innerHTML = pass_day + '일';
+
+    function d_day(day){
+      let ftDay = new Date(2025, 11, 30 + day);
+      let year = ftDay.getFullYear();
+      let month = ftDay.getMonth()+1;
+      if(month<10){
+        month = `0${month}`
+      }
+      let date = ftDay.getDate();
+      if(date<10){
+        date = `0${date}`
+      }
+
+      let result = `${year}.${month}.${date}`
+      document.querySelector('#date' + day).innerHTML = result;
+    }
+
+    //함수호출
+    d_day(100);
+    d_day(200);
+    d_day(365);
+    d_day(500);
+  </script>
+</body>
+</html>

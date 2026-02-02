@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>복습</title>
+</head>
+<body>
+  <h1>복습</h1>
+  <script>
+    //1. 사용자에게 이름을 입력 받아서 변수에 저장하세요
+    let name = prompt('이름을 입력하세요');
+
+    //2. 사용자에게 점수를 입력 받아서 변수에 저장하세요
+    let score = Number(prompt('점수를 입력하세요'));
+
+    //3. 점수가 90점 이상이면 참잘했어요라고 출력하세요(문서)
+    //   점수가 80점 이상이면 잘했어요라고 출력하세요(문서)
+    //   점수가 80점 미만이면 노력하세요라고 출력하세요(문서)
+    if(score >= 90){
+      document.write('<h5>참잘했어요</h5>');
+    }else if(score >= 80){
+      document.write('<h5>잘했어요</h5>');
+    }else{
+      document.write('<h5>노력하세요</<h5>');
+    }
+
+
+    //4. 3번은 if문으로 작성, 4번은 3번을 switch문으로 작성
+    switch(parseInt(score/10)){
+      case 10 : 
+      document.write('<h5>참잘했어요</h5>'); break;
+      case 9 : 
+      document.write('<h5>참잘했어요</h5>'); break;
+      case 8 : 
+      document.write('<h5>잘했어요</h5>'); break;
+      default : document.write('<h5>노력하세요</h5>'); //h1~h5 => html에 나타내는 문자 => ''안에 기재되어야함
+    }
+
+    //let grade = ''로 선언해둔 후 console.log(`${score} : ${grade}`)로 추출해서 사용도 가능
+
+    //5. 점수가 홀수인지 짝수인지 구별해서 출력하세요(삼항연산자 이용)-콘솔창
+    (score % 2 == 0) ? console.log('짝수') : console.log('홀수');
+
+    // let result = score % 2 == 0 ? '짝수' : '홀수';
+    // console.log(result);
+
+    //6. 점수가 3의 배수인지 아닌지 구별해서 3의 배수이면 점수에 100을 더하고
+    //   아니면 점수에 100을 빼 주세요-알림창
+    (score % 3 == 0) ? alert(`${score + 100}`) : alert(`${score - 100}`);
+    // ${} => 표현식(계산되는 식) 다 들어가야함
+
+    //1에서 10 사이의 두 수를 입력받아서(prompt(), 저장변수)
+    //두 수 중에 작은 수(if)는 행(let row), 큰 수는 열(let col)로 하는 표 작성
+    //표<table>의 데이터는 행<tr>과 열<td>을 곱한 값(중첩for문)
+    //표는 문서에 출력(document.write())
+    let su1 = prompt('숫자를 입력하세요');
+    let su2 = prompt('숫자를 입력하세요');
+    let row = 0;
+    let col = 0;
+    let result = '<table border=1px, solid, #ccc>'
+    if(su1 <= su2){
+      row = su1; //row 값 0으로 선언한 것으로 su를 row로 넣어줘야함, = -> 넣어주다의 의미
+      col = su2;
+    }else{
+      row = su2;
+      col = su1;
+    }
+  for(let i=1; i <= row; i++){ //i가 행보다 작거나 같을때 수 하나씩 증가
+    result += '<tr>' //위 값을 행으로 만들겠다
+      for(let j=1; j <= col; j++){ //정해진 col 값을 j에 적용
+      result += `<td border=1px, solid, #ccc>${i*j}</td>`
+    } result += '</tr>'
+    }
+    result += '</table>'
+    document.write(`표${result}`)
+
+  </script>
+</body>
+</html>

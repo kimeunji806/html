@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ok">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상품목록</title>
+  <style>
+    #container{
+      width: 80%;
+      margin: 0 auto;
+    }
+    ul li{
+      list-style: none;
+      float: left;
+      margin-right: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    img{
+      width: 300px;
+      height: 200px;
+    }
+    .caption{
+      background-color: rgba(0,0,0,0.6);
+      opacity: 0;
+      width: 300px;
+      height: 200px;
+      position: absolute;
+      top: 200px;
+      z-index: 10;
+    }
+    ul li:hover .caption{
+      opacity: 1;
+      transform: translateY(-200px);
+      transition: 1s;
+      color: #fff;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <ul>
+      <li>
+        <img src="img/강아지용품.jpg" alt="강아지용품">
+        <div class="caption">
+          <h1>가나디1</h1>
+          <p>상품 1 가나디 캡모자</p>
+          <p>가격 : 12,345원</p>
+        </div>
+      </li>
+      <li>
+        <img src="img/강아지용품2.jpg" alt="강아지용품2">
+        <div class="caption">
+          <h1>가나디2</h1>
+          <p>상품 2 설명 텍스트</p>
+          <p>가격 : 12,345원</p>
+        </div>
+      </li>
+      <li>
+        <img src="img/강아지용품3.jpg" alt="강아지용품3">
+        <div class="caption">
+          <h1>가나디3</h1>
+          <p>상품 3 설명 텍스트</p>
+          <p>가격 : 12,345원</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</body>
+</html>

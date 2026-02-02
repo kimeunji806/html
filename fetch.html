@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="container"></div>
+    <script>
+      //Ajax(Asynchronous Javascript And Xm11)
+      fetch("http://192.168.0.9:3000/students/all") //json문자열.
+        .then((resp) => resp.json()) //json문자열 => js 객체.
+        .then((data) => {
+          console.log(data);
+          const ulDom = document.createElement("ul"); //<ul></ul>
+          //for .. of 반복문.
+          for (let student of data) {
+            console.log(student);
+            const liDom = document.createElement("li");
+            liDom.innerHTML = `${student.STUDNO}, ${student.NAME}`;
+            ulDom.appendChild(liDom);
+          } //end of for.
+          document.querySelector("#container").appendChild(ulDom); //화면요소중에서 id값이 container 선택.
+        })
+        .catch(console.log);
+
+      // const ary = [{ studno: 1101, name: "홍길동", scor: 80 }];
+      // const ulDom = document.createElement("ul"); //<ul></ul>
+      // ulDom.innerHTML = "Hello"; //<ul>Hello</ul>
+      // // liDom.innerHTML = "Apple";
+      // // ulDom.appendChild(liDom); //<ul>Hello<li>Apple</li></ul>
+      // console.log(ulDom);
+    </script>
+  </body>
+</html>

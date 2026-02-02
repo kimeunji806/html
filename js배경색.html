@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>배경색</title>
+  <style>
+    h1{
+    }
+    #container{
+      margin: 0 auto;
+      width: 1000px;
+    }
+    ul{
+      display: flex;
+      padding: 0;
+
+    }
+    ul li{
+      width: 135px;
+      padding: 10px;
+      list-style: none;
+      border: 1px solid #ccc;
+      margin: 5px;
+      text-align: center;
+      cursor: pointer;
+    }
+    ul li a{
+      text-decoration: none;
+      color: black;
+    }
+    #result{
+      width: 500px;
+      height: 300px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>배경색</h1>
+  <div id="container">
+   <ul>
+      <li><a href="#" onclick="changeBg('Green')">Green</a></li>
+      <li><a href="#" onclick="changeBg('Orange')">Orange</a></li>
+      <li><a href="#" onclick="changeBg('Purple')">Purple</a></li>
+   </ul>
+   <div id="result"></div>
+</div>
+<script>
+  function changeBg(color){
+    let result = document.querySelector('#result');
+    result.style.backgroundColor = color;
+  }
+</script>
+</body>
+</html>

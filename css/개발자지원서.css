@@ -1,0 +1,19 @@
+#container{
+      width: 700px;
+      margin: 0 auto;
+      padding: 30px;
+      border: 1px solid #000;
+    }
+.a label{
+  width: 60px;
+  display: inline-block;
+}
+fieldset{
+  border: 0
+}
+legend{
+  color: blue;
+}
+li{
+  list-style: none;
+}

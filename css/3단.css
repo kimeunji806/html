@@ -1,0 +1,39 @@
+#container{
+  border: 1px solid #ccc;
+  width: 960px;
+  padding: 20px;
+  margin: 0 auto;
+}
+header{
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+aside{
+  background-color: #fcdcf3;
+  border: 1px solid #ccc;
+  padding: 20px;
+  float: left;
+  margin-bottom: 20px;
+}
+section{
+  border: 1px solid #ccc;
+  width: 384px;
+  padding: 20px;
+  float: left;
+  margin: 0 5px 20px 5px;
+}
+aside{
+  background-color: #fcdcf3;
+  border: 1px solid #ccc;
+  width: 220px;
+  padding: 20px;
+  float: left;
+  margin-bottom: 20px;
+}
+footer{
+  background-color: beige;
+  border: 1px solid #ccc;
+  clear: both;
+  padding: 10px;
+}
