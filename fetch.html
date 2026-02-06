@@ -16,9 +16,10 @@
           const ulDom = document.createElement("ul"); //<ul></ul>
           //for .. of 반복문.
           for (let student of data) {
-            console.log(student);
+            console.log(student.TEL.indexOf(")"));
+            const area = student.TEL.substring(0, student.TEL.indexOf(")"));
             const liDom = document.createElement("li");
-            liDom.innerHTML = `${student.STUDNO}, ${student.NAME}`;
+            liDom.innerHTML = `${student.STUDNO}, ${student.NAME}, ${area}`;
             ulDom.appendChild(liDom);
           } //end of for.
           document.querySelector("#container").appendChild(ulDom); //화면요소중에서 id값이 container 선택.
